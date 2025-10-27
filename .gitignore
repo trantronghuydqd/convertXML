@@ -1,0 +1,31 @@
+# Frontend - Node modules
+node_modules/
+**/node_modules/
+frontend/node_modules/
+
+# Backend - Maven/Java
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+*.jar
+*.war
+*.ear
+.mvn/
+HELP.md
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Environment
+.env
+**/.env
+application-local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
