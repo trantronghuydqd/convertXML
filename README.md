@@ -1,172 +1,236 @@
-# 🏨 Ứng Dụng Khai Báo Lưu Trú
+# XML Converter Application
 
-Ứng dụng web hỗ trợ chuyển đổi dữ liệu khách lưu trú từ định dạng CSV sang XML phục vụ khai báo với cơ quan chức năng.
+A web application for converting and managing XML files with support for multiple conversion formats.
 
-## ✨ Tính Năng Chính
+## Tech Stack
 
--   **Tải lên file CSV**: Hỗ trợ kéo thả hoặc chọn file từ máy tính.
--   **Xem trước dữ liệu**: Hiển thị danh sách khách trong file CSV đã tải lên.
--   **Chọn khách hàng**: Cho phép chọn từng khách hoặc chọn tất cả.
--   **Xuất file XML**: Chuyển đổi dữ liệu khách đã chọn sang định dạng XML và tải về máy tính.
+### Backend
 
-## 🚀 Cách Sử Dụng
+-   **Java 21**
+-   **Spring Boot 3.x**
+-   **Maven**
 
-1. **Tải lên file CSV**: Kéo thả file vào khu vực chỉ định hoặc nhấn nút "Chọn File CSV".
-2. **Xem trước và chọn khách**: Kiểm tra danh sách khách, sử dụng checkbox để chọn khách cần xuất.
-3. **Xuất file XML**: Nhấn nút "Xuất XML" để tải về file XML chứa dữ liệu khách đã chọn.
+### Frontend
 
-## 📦 Cài Đặt
+-   **React**
+-   **JavaScript**
+-   **Axios** (for API calls)
+-   **Modern UI components**
 
-### Yêu Cầu Hệ Thống
+## Quick Start for End Users
 
--   Node.js phiên bản 14 trở lên
--   npm hoặc yarn
+**Chỉ cần có Docker Desktop!**
 
-### Bước 1: Tải Về Dự Án
-
-```bash
-# Nếu có git
-git clone <repository-url>
-cd convert
-
-# Hoặc giải nén file zip vào thư mục
-```
-
-### Bước 2: Cài Đặt Backend
+Xem hướng dẫn chi tiết tại [DEPLOYMENT.md](DEPLOYMENT.md)
 
 ```bash
-# Di chuyển vào thư mục backend
-cd backend
-
-# Cài đặt các package
-npm install
+# Tải file docker-compose.prod.yml về máy, sau đó chạy:
+docker-compose -f docker-compose.prod.yml up -d
 ```
 
-### Bước 3: Cài Đặt Frontend
+Truy cập: http://localhost:3000
+
+## For Developers
+
+### Local Development
+
+#### Backend
+
+-   Java Development Kit (JDK) 21
+-   Maven 3.6+
+
+#### Frontend
+
+-   Node.js 16+ and npm/yarn
+
+### Build and Push Docker Images
+
+Xem hướng dẫn tại [BUILD_AND_PUSH.md](BUILD_AND_PUSH.md)
 
 ```bash
-# Mở terminal mới, di chuyển vào thư mục frontend
-cd frontend
+# Build
+docker-compose build
 
-# Cài đặt các package
-npm install
+# Push to Docker Hub (requires login)
+# See BUILD_AND_PUSH.md for details
 ```
 
-## 🎯 Chạy Ứng Dụng
+### Docker Deployment
 
-### Cách 1: Chạy Riêng Backend và Frontend
+-   Docker 20.10+
+-   Docker Compose 2.0+
 
-**Terminal 1 - Chạy Backend:**
-
-```bash
-cd backend
-npm start
-```
-
-Backend sẽ chạy tại: `http://localhost:5000`
-
-**Terminal 2 - Chạy Frontend:**
-
-```bash
-cd frontend
-npm start
-```
-
-Frontend sẽ tự động mở tại: `http://localhost:3000`
-
-### Cách 2: Chạy Cả Hai Cùng Lúc (Khuyến nghị)
-
-Từ thư mục gốc của project:
-
-```bash
-# Cài đặt concurrently (nếu chưa có)
-npm install -g concurrently
-
-# Chạy cả backend và frontend
-npm run dev
-```
-
-### Cách 3: Build Production
-
-**Build Frontend:**
-
-```bash
-cd frontend
-npm run build
-```
-
-**Chạy Production:**
-
-```bash
-cd backend
-npm run prod
-```
-
-Ứng dụng sẽ chạy tại: `http://localhost:5000`
-
-## 🔧 Cấu Hình
-
-### Backend (backend/server.js)
-
--   Port mặc định: `5000`
--   Có thể thay đổi bằng biến môi trường `PORT`
-
-### Frontend (frontend/package.json)
-
--   Port mặc định: `3000`
--   Proxy đến backend: `http://localhost:5000`
-
-## 📋 Định Dạng File CSV
-
-File CSV cần có định dạng chuẩn với các cột dữ liệu tương ứng. Vui lòng tham khảo file mẫu để biết thêm chi tiết.
-
-## 🛠️ Công Nghệ Sử Dụng
-
--   **Frontend**: React, React-Bootstrap
--   **Backend**: Node.js, Express
--   **Cơ sở dữ liệu**: MongoDB (nếu có)
-
-## 💡 Lưu Ý
-
--   Đảm bảo rằng file CSV có định dạng đúng trước khi tải lên.
--   Kiểm tra kỹ dữ liệu trước khi xuất file XML.
-
-## 🆘 Xử Lý Lỗi
-
-Nếu gặp lỗi khi sử dụng:
-
-1. **"Lỗi upload file"**: Kiểm tra định dạng file CSV có đúng không
-2. **"Lỗi xuất XML"**: Đảm bảo đã chọn ít nhất 1 khách
-3. File không tải về: Kiểm tra trình duyệt có chặn popup không
-4. **Backend không kết nối được**:
-    - Kiểm tra port 5000 có bị chiếm không
-    - Chạy lại `npm install` trong thư mục backend
-5. **Frontend không khởi động**:
-    - Xóa thư mục `node_modules` và file `package-lock.json`
-    - Chạy lại `npm install`
-
-## 📁 Cấu Trúc Thư Mục
+## Project Structure
 
 ```
-convert/
-├── backend/           # Server Node.js
-│   ├── server.js      # File chính backend
-│   ├── package.json   # Dependencies backend
-│   └── uploads/       # Thư mục lưu file tạm
-├── frontend/          # React app
+convertXML/
+├── src/                 # Spring Boot backend source
+│   ├── main/
+│   │   ├── java/
+│   │   └── resources/
+│   └── test/
+├── frontend/            # React application
 │   ├── src/
-│   │   ├── App.js     # Component chính
-│   │   └── App.css    # Styles
-│   ├── public/
-│   └── package.json   # Dependencies frontend
-└── README.md          # File này
+│   │   ├── components/
+│   │   ├── services/
+│   │   └── ...
+│   └── package.json
+├── Dockerfile          # Backend Docker configuration
+├── docker-compose.yml  # Docker orchestration
+├── pom.xml             # Maven configuration
+└── README.md
 ```
 
-## 📞 Hỗ Trợ
+## Prerequisites
 
-Nếu cần hỗ trợ hoặc gặp vấn đề, vui lòng liên hệ quản trị viên.
+### Local Development
 
----
+#### Backend
 
-**Phiên bản**: 1.0.0  
-**Cập nhật lần cuối**: 2024
+-   Java Development Kit (JDK) 21
+-   Maven 3.6+
+
+#### Frontend
+
+-   Node.js 16+ and npm/yarn
+
+### Docker Deployment
+
+-   Docker 20.10+
+-   Docker Compose 2.0+
+
+## Setup Instructions
+
+### Option 1: Local Development
+
+#### Backend Setup
+
+1.  Build the project (from root directory):
+
+    ```bash
+    mvn clean install
+    ```
+
+2.  Run the Spring Boot application:
+
+    ```bash
+    mvn spring-boot:run
+    ```
+
+    The backend server will start on `http://localhost:8080`
+
+#### Frontend Setup
+
+1.  Navigate to the frontend directory:
+
+    ```bash
+    cd frontend
+    ```
+
+2.  Install dependencies:
+
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
+
+3.  Start the development server:
+
+    ```bash
+    npm start
+    # or
+    yarn start
+    ```
+
+    The frontend will start on `http://localhost:3000`
+
+### Option 2: Docker Deployment
+
+1.  Build and start all services:
+
+    ```bash
+    docker-compose up --build
+    ```
+
+2.  Or run in background:
+
+    ```bash
+    docker-compose up -d
+    ```
+
+3.  Stop services:
+
+    ```bash
+    docker-compose down
+    ```
+
+4.  View logs:
+
+    ```bash
+    docker-compose logs -f
+    ```
+
+**Access the application:**
+
+-   Frontend: `http://localhost:3000`
+-   Backend API: `http://localhost:8080`
+
+## API Endpoints
+
+-   `POST /api/convert` - Convert XML file to specified format
+-   Additional endpoints as implemented in the controllers
+
+## Usage
+
+### Local Development
+
+1.  Start the backend server from root directory: `mvn spring-boot:run`
+2.  Start the frontend server: `cd frontend && npm start`
+3.  Open `http://localhost:3000` in your browser
+4.  Upload an XML file through the web interface
+5.  Select desired output format
+6.  Download the converted file
+
+### Docker
+
+1.  Run `docker-compose up`
+2.  Open `http://localhost:3000` in your browser
+3.  Use the application as described above
+
+## Development
+
+### Backend (Root Directory)
+
+-   Main application: `src/main/java/`
+-   Controllers: Handle API requests
+-   Services: Business logic for XML conversion
+-   Resources: Configuration files
+
+### Frontend (`frontend/` directory)
+
+-   Components: `frontend/src/components/`
+-   API Services: `frontend/src/services/`
+-   Main App: `frontend/src/App.js`
+
+## Contributing
+
+1.  Fork the repository
+2.  Create a feature branch
+3.  Commit your changes
+4.  Push to the branch
+5.  Create a Pull Request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Contact
+
+For questions or support, please contact the development team.
+
+docker-compose down
+
+docker-compose build --no-cache
+
+docker-compose up
